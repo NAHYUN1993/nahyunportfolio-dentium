@@ -377,7 +377,7 @@ const works = [
     "제작 워크플로우",
     "컷별 검토·재생성"
   ],
-  "meta": "숏폼 제작 도구 · 스토리보드 → 이미지·영상 생성 → 자막 제작",
+  "meta": "브랜드 제작 기준을 반영한 AI 콘텐츠 도구 · 스토리보드 → 이미지·영상 생성 → 자막 제작",
   "line": "누보·닥터조 콘텐츠의 기획·카피·자막 기준을 정리하고, 생성 결과를 단계별로 검토하는 제작판",
   "role": "숏폼 카피 문법·브랜드 자막 가이드 수립 · 제작 파이프라인 설계 · AI 도구를 활용한 웹앱 구현 · 컷별 검토·선별",
   "roleItems": [
@@ -704,83 +704,125 @@ function copyList(text, extraClass = '') {
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Projects selected for the Dentium edition. The same reader is used for the full archive.
+const farmProject = projects.find(p => p.id === 207);
 const featuredWorks = [
   {
     id:'apple', archiveId:214, layout:'wide', title:'문경 사과 농가 인터뷰', tags:['누보농장','농가 인터뷰'],
     poster:'https://i.ytimg.com/vi/w5hcYCMMF7k/maxresdefault.jpg', youtube:'w5hcYCMMF7k',
-    label:'누보농장 · 기획, 촬영, 편집', meta:'문경의 사과 농장에서 만난 농장주 이야기 · 05:33',
-    goal:'사과에 색이 잘 든 비결과 실제 작업 비용을 농장주의 경험으로 전달했습니다.',
-    role:'인터뷰 기획 · 현장 촬영 · 편집 · 비용 비교 그래픽',
-    decisions:['첫마디 · 사과에 색이 잘 든 비결을 이웃에게도 알려주지 않았다는 농장주의 농담으로 시작했습니다.','비용 비교 · 한 번 작업할 때 14통을 쓴다는 설명에 맞춰 두 제품의 비용을 각각 21만 원과 84만 원으로 환산해 한 화면에 담았습니다.'],
-    outcome:'농장주가 직접 말한 사용량과 비용을 기준으로 두 제품을 비교하는 5분 33초 인터뷰를 완성했습니다.',
-    steps:['농장주의 첫마디','작업 한 번에 드는 비용','답변을 따라가는 질문'],
-    flow:'현장 인터뷰 → 사용량과 비용 확인 → 비교 그래픽 편집',
-    process:['농장주의 말투와 농담을 살려 사과의 착색 이야기를 열었습니다.','농장주가 설명한 한 번의 작업량을 기준으로 두 금액을 나란히 보여줬습니다.','제품을 쓰면서 달라진 점을 구체적으로 들을 수 있도록 후속 질문과 답변을 이어 붙였습니다.'],
-    moments:[[105,'01:45 비용 비교'],[212,'03:32 후속 질문']]
+    label:'누보농장 · 기획, 촬영, 편집', meta:'우리 사과만 유독 빨간 이유 · 누보농장 유튜브 · 05:33',
+    goal:'문경 사과 농가의 착색 관리 사례를 통해 영양제를 고르는 기준과 실제 살포 비용을 다른 재배자에게 전달',
+    role:'인터뷰 기획 · 과수원 현장 촬영 · 편집 · 자막 및 비용 비교 그래픽 제작',
+    decisions:[
+      '도입 · 이웃이 어떤 제품을 썼냐고 물어도 혼자만 쓰려고 알려주지 않았다는 농장주의 농담으로 시작\n이웃의 눈길을 끈 사과가 얼마나 빨갰는지 과수원에서 촬영한 열매로 연결',
+      '비용 비교 · 과수원 전체에 한 번 뿌리는 양인 14통을 기준으로 두 제품의 비용 계산\n농장주가 단가를 하나씩 말할 때마다 인물 양옆에 제품 사진과 금액을 차례로 제시'
+    ],
+    outcome:'사과의 착색 상태와 1회 살포 비용, 두 제품을 함께 쓴 이유까지 담은 5분 33초 인터뷰',
+    results:[{n:'4만 회 이상',label:'누보농장 유튜브 조회수'}],
+    steps:['농장주의 농담으로 여는 인터뷰','단가를 1회 작업 비용으로 바꾼 그래픽','두 제품을 함께 쓰는 이유'],
+    flow:'과수원 현장 인터뷰 → 착색 상태 촬영 → 비용 비교 그래픽과 문답 편집',
+    process:[
+      '이웃 농가에서 먼저 사과 색을 알아봤다는 대목을 첫 장면으로 선택\n농장주가 나무 사이에서 직접 사과를 가리키는 모습과 열매 클로즈업을 교차 편집',
+      '한 통에 15,000원과 60,000원인 두 제품을 농장주의 1회 사용량인 14통 기준으로 환산\n“가격 대비를 해보세요”라는 말에 맞춰 왼쪽의 21만 원과 오른쪽의 84만 원을 한 화면에 유지',
+      '빨간맛과 뉴시스타칼을 함께 쓰게 된 계기를 후속 질문으로 구성\n두 제품의 사진을 질문 자막과 함께 띄워 농장주가 설명하는 조합을 바로 확인할 수 있도록 편집'
+    ],
+    processMedia:[
+      {src:'images/field/apple-interview.jpg',cap:'01:55 · 한 번 살포할 때 드는 양을 설명하는 농장주'},
+      {src:'images/field/apple-cost.jpg',cap:'01:57 · 15,000원 × 14통'},
+      {src:'images/field/apple-compare.jpg',cap:'02:01 · 동일한 사용량 기준으로 두 제품의 비용 비교'}
+    ],
+    moments:[[115,'01:55 비용 비교'],[212,'03:32 두 제품을 함께 쓰는 이유']]
   },
   {
     id:'farm', archiveId:207, layout:'wide', title:'비료 회사 직원의 농사 도전기', tags:['누보농장','오리지널 시리즈'],
-    poster:'https://i.ytimg.com/vi/ucorOvw9rcc/hqdefault.jpg', youtube:'ucorOvw9rcc',
-    label:'누보농장 · 기획, 출연, 촬영, 편집', meta:'아빠와 딸이 함께 일구는 텃밭 시리즈',
-    goal:'외부 농가의 섭외 일정에 구애받지 않고 계절마다 이어지는 시리즈를 만들기 위해 직접 텃밭을 마련했습니다.',
-    role:'시리즈 기획 · 출연 · 촬영 · 편집',
-    decisions:['인물 구성 · 농사에 익숙한 아빠와 비료 회사에서 일하지만 농사는 처음인 딸이 함께 밭을 일굽니다.','다음 편의 소재 · 밭을 가꾸다 생긴 질문을 다음 촬영으로 이어갔습니다.'],
-    outcome:'직접 기획하고 출연한 농사 도전기로 전사 ‘도전왕’ 1위에 선정됐습니다.',
-    steps:['오리지널 시리즈 기획','아빠와 딸의 대화','다음 편으로 이어지는 질문'],
-    flow:'텃밭 마련 → 재배 과정 촬영 → 계절에 따른 에피소드 구성',
-    process:projects.find(p=>p.id===207).process.map(p=>p.desc),tools:['iPhone 13','Premiere Pro'],
-    playlist:'https://www.youtube.com/playlist?list=PL1SurME73DK4pAvW2-c3yxvROZ4ZKZF_z'
+    poster:'images/field/farm-01-18.jpg', youtube:farmProject.youtubeId, customPoster:true,
+    label:'누보농장 · 기획, 출연, 촬영, 편집', meta:'주말 텃밭 일기 · 프로 농사꾼 아빠와 농사 초보 딸의 텃밭 Vlog · 06:12',
+    goal:farmProject.desc.split('\n')[0],
+    role:'오리지널 시리즈 기획 · 초보 농사꾼으로 직접 출연 · 촬영 · 편집 · 예능 자막 디자인',
+    decisions:[
+      '아빠와 딸 · 농사 경험이 풍부한 아빠와 비료 회사에 다니지만 농사는 처음인 딸이 함께 일구는 5평 텃밭\n씨앗을 고르고 밭을 나누는 과정에서 두 사람의 방식이 엇갈리는 순간을 에피소드로 구성',
+      '예능 자막 · “어디서 샀어?”에 이어지는 “다이소”, “다이소?”의 짧은 문답을 살리고 씨앗 봉투 위에 ‘다이소♥’ 자막으로 대답을 한 번 더 강조\n밭을 가는 동작에 맞춰 화면을 채우는 ‘씨앗 파종’ 타이틀로 다음 작업 소개'
+    ],
+    outcome:'텃밭을 직접 마련해 농가 섭외 일정과 별개로 모종을 심고 작물을 기르는 과정을 연속 촬영\n초보자의 질문에서 출발한 작물 선택과 배치 요령은 별도 쇼츠로 제작',
+    results:[{n:'1위',label:'전사 ‘도전왕’ 부문'}],
+    steps:farmProject.process.map(p=>p.title.replace(/^\d+\s+/,'')),
+    flow:'직접 참여하는 농사 리얼리티 기획 → 부녀의 텃밭 일기 촬영 → 본편과 쇼츠 편집',
+    process:farmProject.process.map(p=>p.desc),tools:farmProject.tools,
+    processMedia:[
+      {src:'images/field/farm-question.jpg',cap:'04:04 · 씨앗 봉투를 보며 “어디서 샀어?”'},
+      {src:'images/field/farm-reply.jpg',cap:'04:07 · “다이소?”라는 반문에 붙인 강조 자막'},
+      {src:'images/field/farm-sowing.jpg',cap:'04:09 · 밭을 가는 동작 위로 이어지는 파종 타이틀'}
+    ],
+    moments:[[247,'04:07 씨앗 봉투와 파종 자막']],playlist:'https://www.youtube.com/playlist?list=PL1SurME73DK4pAvW2-c3yxvROZ4ZKZF_z'
   },
   {
     id:'bubble', archiveId:209, layout:'tall', title:'블루밍버블 사용법', tags:['닥터조','제품 사용법'],
     video:'https://nahyun1993.github.io/nahyunportfolio-torriden/videos/blooming-bubble-howto.mp4', poster:'images/field/bubble.jpg',
-    label:'닥터조 · 제품 사용법', meta:'발포 정제를 녹이고 희석하는 순서 · 00:41',
-    goal:'정제를 물에 녹이고 두 병에 나눠 희석하는 과정을 처음 사용하는 사람도 따라 할 수 있게 담았습니다.',
+    label:'닥터조 · 제품 사용법', meta:'실사 제품 가이드 · 00:41',
+    goal:'발포 정제를 녹이고 희석해 화분에 주는 과정을 보여주는 실사 사용 가이드',
     role:'기획 · 촬영 · 편집',
-    decisions:['근접 촬영 · 정제가 녹을 때 생기는 기포가 선명하게 보이도록 카메라를 가까이 댔습니다.','한 화면에 두 병 · 두 병을 나란히 놓아 희석하기 전과 후의 물의 양을 비교할 수 있게 했습니다.'],
-    outcome:'한 번에 희석하는 방법과 소량만 사용하는 방법을 41초 안에 담았습니다.',
-    flow:'준비물 소개 → 정제 녹이기 → 나눠 희석하기 → 소량 사용하기',
-    steps:['준비물과 정제','두 병에 나누기','소량으로 사용하기'],
-    process:['정제의 크기와 준비할 용기를 먼저 보여준 뒤 정제가 녹는 모습을 가까이 찍었습니다.','용액의 색과 수면 높이를 보며 따라 할 수 있도록 두 병을 함께 담았습니다.','정제를 나눠 쓰는 장면과 화분에 물을 주는 모습을 붙여 사용 순서를 마무리했습니다.'],
-    chapters:[[0,'준비물'],[7,'정제 녹이기'],[15,'두 병으로 희석하기'],[29,'소량 사용하기']]
+    decisions:['희석 순서가 보이는 편집 · 정제가 물에 녹는 장면부터 병에 나눠 희석하고 화분에 주기까지, 실제 사용 순서대로 구성했습니다.'],
+    outcome:'정제 한 알을 모두 사용하는 방법과 화분 수가 적을 때 소량만 사용하는 방법을 한 편에 구성',
+    flow:'정제 한 알을 희석하는 방법 → 반 알만 사용하는 방법',
+    steps:['2L 생수병 두 개로 시작','두 병에 나누는 비율','소량 사용법으로 전환'],
+    process:[
+      '4L 용기가 없어도 따라 할 수 있도록 2L 생수병 두 개를 준비물로 제시',
+      '한쪽 병에만 정제를 녹여 분홍색 용액과 맑은 물을 구분\n두 병을 나란히 놓은 상태에서 용액을 반씩 나누고 물을 채우는 순서로 편집',
+      '“영양제를 조금만 쓰고 싶다면?”이라는 질문을 전환점으로 정제를 나눠 쓰는 방법과 화분에 주는 장면 연결'
+    ],
+    chapters:[[0,'준비물'],[7,'정제 녹이기'],[15,'두 병으로 희석하기'],[27,'소량 사용하기']]
   },
   {
     id:'spray', archiveId:211, layout:'tall', title:'식물영양제 사용법', tags:['닥터조','제품 사용법'],
     video:'https://nahyun1993.github.io/nahyunportfolio-torriden/videos/plant-nutrient-guide.mp4', poster:'images/field/spray.jpg',
-    label:'닥터조 · 제품 사용법', meta:'용기를 흔드는 동작부터 잎에 뿌리기까지 · 00:12',
-    goal:'제품을 처음 꺼낸 사람이 용기를 흔들고 분무기에 덜어 쓰는 순서를 바로 확인할 수 있게 했습니다.',
+    label:'닥터조 · 제품 사용법', meta:'실사 제품 가이드 · 00:12',
+    goal:'분무기에 담아 잎에 뿌리는 사용 방법을 실사로 보여주는 짧은 가이드',
     role:'기획 · 촬영 · 편집',
-    decisions:['손과 도구의 위치 · 펌프를 누르는 손과 분무기 입구를 한 화면에 담았습니다.','자막 타이밍 · 동작이 바뀌는 순간에 맞춰 다음 안내 문구를 넣었습니다.'],
-    outcome:'사용 전 준비부터 잎에 분사하기까지 세 동작을 12초에 담았습니다.',
-    flow:'제품 제시 → 사용 전 흔들기 → 분무기에 덜기 → 잎에 뿌리기',
-    steps:['사용 전 준비','펌프와 분무기','잎에 분사하기'],
-    process:['제품을 먼저 보여주고 용기를 흔드는 동작에 안내 문구를 붙였습니다.','펌프와 분무기 입구가 겹치지 않는 각도에서 덜어 쓰는 과정을 촬영했습니다.','분사한 물방울이 잎에 닿는 장면으로 사용법을 마무리했습니다.'],
+    decisions:['동작과 자막 · 잎에 물을 뿌리는 동작을 ‘샤워’에 빗대어 자막으로 표현\n분사 장면 뒤에 첫 컷과 같은 배경을 두어 반복 재생 시 제품이 다시 등장하도록 편집'],
+    outcome:'흔들기, 분무기에 덜기, 잎에 뿌리기까지 세 동작으로 구성한 12초 릴스',
+    flow:'제품 소개 → 사용법 시연 → 첫 장면으로 연결',
+    steps:['첫 장면의 타이틀','손동작에 맞춘 안내','다시 처음으로 이어지는 편집'],
+    process:[
+      '식물을 처음 키우는 사람에게 건네는 “초보식집사의 식물영양제”로 시작',
+      '용기를 흔들 때는 “사용 전 흔들어주세요!”, 펌프를 누를 때는 “분무기에 펌핑!” 자막 배치\n동작이 바뀔 때마다 자막도 한 문장씩 교체',
+      '잎에 분사하는 장면 뒤에 도입부와 같은 구도와 타이틀을 다시 사용'
+    ],
     chapters:[[0,'제품 소개'],[3,'사용 전 흔들기'],[4.6,'분무기에 덜기'],[7,'잎에 분사하기']]
   },
   {
     id:'expert', archiveId:210, layout:'tall', title:'5평 텃밭 작물 배치법', tags:['누보농장','전문가 인터뷰'],
     video:'https://nahyun1993.github.io/nahyunportfolio-torriden/videos/garden-crop-guide.mp4', poster:'images/field/expert.jpg?v=2',
-    label:'누보농장 · 전문가 인터뷰', meta:'전문가의 손그림으로 보는 작물 선택과 심는 간격 · 00:35',
-    goal:'처음 텃밭을 가꾸는 사람이 작은 밭을 어떻게 나눠 쓸지 그려 볼 수 있도록 전문가에게 직접 물었습니다.',
+    label:'누보농장 · 전문가 인터뷰', meta:'실사 정보 가이드 · 00:35',
+    goal:'전문가가 텃밭에 심을 작물을 추천하고 배치를 스케치로 설명하는 실사 영상',
     role:'기획 · 촬영 · 편집',
-    decisions:['시점 전환 · 작물을 고르는 이유는 인터뷰로, 심는 간격은 수첩에 그린 배치도로 보여줬습니다.'],
-    outcome:'전문가의 설명과 작물 배치가 완성되는 순서를 35초의 세로 영상으로 편집했습니다.',
-    flow:'실제 텃밭 → 전문가의 작물 추천 → 수첩에 그린 배치도',
-    steps:['텃밭 소개','작물 선택 인터뷰','배치도 촬영과 자막'],
-    process:['5평 규모의 밭을 먼저 보여줘 질문의 배경을 설명했습니다.','어떤 작물이 키우기 좋은지 묻고 전문가의 답변을 담았습니다.','수첩에 작물을 하나씩 그리는 손을 따라 촬영하고, 그림이 완성되는 순서에 맞춰 작물 이름과 간격을 자막으로 짚었습니다.'],
+    decisions:['수첩 속 5평 텃밭 · 실제 밭의 모양을 수첩에 옮겨 전문가에게 작물 배치를 요청\n작물 추천은 대화로, 작물별 간격과 위치는 손으로 그려 나가는 배치도로 전달'],
+    outcome:'텃밭 시리즈에서 나온 ‘5평에 뭘 얼마나 심을 수 있을까?’라는 질문을 35초 쇼츠로 구성',
+    flow:'실제 텃밭 → 전문가와의 문답 → 작물 배치 스케치 → 텃밭',
+    steps:['5평 밭에서 시작한 질문','작물을 고르는 대화','그림으로 보는 심는 간격'],
+    process:[
+      '비어 있는 밭을 먼저 보여주고 같은 모양의 사각형이 그려진 수첩으로 연결',
+      '어떤 작물이 키우기 좋은지 묻고 답하는 대목은 전문가의 표정과 반응을 중심으로 편집',
+      '수첩 위에 선과 작물이 하나씩 추가되는 순서에 맞춰 간격과 작물 이름을 자막으로 표시\n배치도가 완성된 뒤 첫 장면의 텃밭으로 돌아가는 구성'
+    ],
     chapters:[[0,'텃밭 소개'],[6,'작물 고르기'],[18,'수첩에 그린 배치도']]
   },
   {
     id:'growing', archiveId:310, layout:'tall', title:'그로잉버블', tags:['닥터조','Blender','AI 제품 영상'],
     video:'videos/field/growing.mp4', poster:'images/field/growing.jpg',
-    label:'Blender 3D 프리비즈 · AI 제품 영상', meta:'Blender로 설계한 정제의 회전과 패키지 등장 장면 · 8.5초',
-    goal:'정제 한 알이 물에 녹으며 기포가 퍼지는 모습을 제품이 등장하는 순간까지 이어가고 싶었습니다.',
+    label:'Blender 3D 프리비즈 · AI 제품 영상', meta:'구도와 카메라 움직임을 Blender 프리비즈로 설계한 발포 정제 광고 · 8.5초',
+    goal:'원하는 구도와 카메라 움직임을 직접 설계하기 위해 Blender로 프리비즈를 만들었습니다.',
     role:'Blender 3D 프리비즈 제작 · 오브젝트 배치와 카메라 동선 설계 · AI 영상 제작 · 편집',
-    decisions:['정제의 회전 · 얇은 옆면을 지나 넓은 면이 카메라를 향할 때 기포가 올라오도록 구도를 잡았습니다.','제품 공개 · 화면 앞쪽의 큰 기포가 제품을 잠시 가렸다가 양옆으로 물러나면서 패키지의 이름이 보이도록 배치했습니다.'],
-    outcome:'Blender에서 정한 두 장면의 구도와 카메라 움직임을 바탕으로 정제의 거친 표면과 기포의 투명한 질감을 구현했습니다.',
-    flow:'Blender 프리비즈 → 카메라 구도와 기포 위치 조정 → AI 영상 제작과 편집',
-    steps:['정제의 회전과 접근','패키지가 보이는 시점','재질과 장면 전환'],
-    process:['Blender에서 정제를 단순한 원기둥으로 만들고 회전하는 동안 카메라가 다가가는 속도와 각도를 정했습니다. 작은 기포는 정제 면에서 화면 위로 퍼지도록 배치했습니다.','원통형 용기 앞에 큰 구를 두고, 카메라가 물러날 때 용기와 두 기포가 만드는 여백을 확인했습니다. 마지막에는 제품명이 중앙에 남도록 구도를 잡았습니다.','프리비즈를 기준으로 정제 표면과 투명한 기포를 표현했습니다. 두 장면 사이에 잎과 꽃 모양의 기포를 배치해 정제에서 패키지로 시선을 옮겼습니다.'],
+    decisions:[
+      '정제 회전과 기포 배치 · 정제의 넓은 면이 보이는 각도와 기포의 크기·위치를 먼저 정했습니다.',
+      '패키지 공개 · 기포 사이로 제품이 드러나는 타이밍을 설계하고, 프리비즈를 바탕으로 정제 표면과 투명한 기포를 AI 영상으로 구현했습니다.'
+    ],
+    outcome:'정제에 다가가는 첫 컷과 패키지에서 멀어지는 두 번째 컷을 기포의 움직임으로 연결한 8.5초 제품 광고',
+    flow:'Blender 프리비즈 → 카메라와 오브젝트 움직임 확인 → AI 영상 제작과 편집',
+    steps:['정제의 회전과 카메라 접근','패키지를 드러내는 움직임','프리비즈와 완성본 비교'],
+    process:[
+      '얇은 옆면에서 넓은 면으로 회전하는 정제에 카메라가 접근하도록 Blender에서 동선 지정',
+      '제품과 카메라 사이에 큰 구 두 개를 배치하고, 카메라가 물러날 때 그 사이로 제품명이 보이는 구도 설계',
+      '정제 표면의 입자와 기포의 투명한 질감은 AI로 표현\n프리비즈와 완성본을 나란히 놓고 정제의 회전 각도와 제품이 등장하는 시점 비교'
+    ],
     processMedia:['정제의 회전 · Blender 프리비즈','정제의 질감과 기포 · 완성 장면','용기와 기포의 위치 · Blender 프리비즈','기포 사이로 드러나는 패키지 · 완성 장면'].map((cap,i)=>({cap,src:'images/field/matching-'+i+'.jpg'})),
     toolRoles:[{tool:'Blender',use:'정제와 용기 모델 배치 · 회전 각도, 카메라 움직임, 전경 기포의 위치 확인'},{tool:'AI 영상 제작',use:'프리비즈를 바탕으로 정제와 기포의 질감 표현'}]
   }
@@ -797,12 +839,12 @@ for(const w of works.filter(w=>FEATURED.includes(w.layout))){
   const id = w.archiveId || catalog[w.id];
   if(!id)continue;
   const p=projects.find(p=>p.id===id);
-  const info={id,caseId:w.id,title:w.title,categoryLabel:w.tags.join(' · '),thumbnail:w.poster,poster:w.poster,videoSrc:w.video,desc:w.label || w.line,orientation:['wide','lead'].includes(w.layout)?'horizontal':'vertical',category:'portfolio',type:'video'};
+  const info={id,caseId:w.id,title:w.title,categoryLabel:w.tags.join(' · '),thumbnail:w.poster,poster:w.poster,videoSrc:w.video,desc:p?.desc || w.label || w.line,orientation:['wide','lead'].includes(w.layout)?'horizontal':'vertical',category:'portfolio',type:'video'};
   if(w.id==='pure-solution')info.thumbnail='https://nahyun1993.github.io/nahyunportfolio/images/pure-solution/slide-1.webp';
   if(p) Object.assign(p, info);
   else projects.push(info);
 }
-projects.push({id:217, title:'에이프 식물 뽑기 체험', type:'video',category:'liveaction',categoryLabel:'닥터조 · 현장 스케치',orientation:'vertical',videoSrc:'videos/field/ape.mp4',thumbnail:'images/field/place.jpg',poster:'images/field/place.jpg',desc:'현장 촬영 · 편집',brief:'뽑기 기계에서 나온 종이에 적힌 식물을 찾아 바구니에 담기까지, 체험자의 동선을 따라 촬영했습니다.',process:[{title:'공간 소개',desc:'뽑기 기계와 행사장을 함께 보여주며 시작합니다.'},{title:'체험 과정',desc:'코인을 넣고 기계를 돌리는 손을 가까이 찍었습니다.'},{title:'내 식물 찾기',desc:'종이에 적힌 식물을 찾아 바구니에 담는 장면으로 마무리했습니다.'}]});
+projects.push({id:217, title:'에이프 식물 뽑기 체험', type:'video',category:'liveaction',categoryLabel:'닥터조 · 현장 스케치',orientation:'vertical',videoSrc:'videos/field/ape.mp4',thumbnail:'images/field/place.jpg',poster:'images/field/place.jpg',desc:'현장 촬영 · 편집',brief:'에이프 행사장에서 뽑기로 정해진 식물을 직접 찾아가는 체험형 이벤트 스케치',process:[{title:'공간 소개',desc:'행사장 전경과 참여자가 뽑기 기계 앞에 서는 장면으로 시작'},{title:'체험 과정',desc:'코인을 넣고 손잡이를 돌리는 동작에 이어 뽑기 결과가 적힌 종이로 전환'},{title:'내 식물 찾기',desc:'종이에 적힌 식물과 매대의 화분을 연결하고, 바구니에 담는 장면으로 마무리'}]});
 function timeLinks(w){
   if(w.youtube){
     const link='https://www.youtube.com/watch?v='+w.youtube;
@@ -866,6 +908,12 @@ function sheetMedia(w) {
   if (w.gallery) {
     return `<div class="ak-identity-gallery${w.galleryLayout === 'documents' ? ' ak-identity-gallery--documents' : ''}">${w.gallery.map(m => `<figure><a href="${m.src}" target="_blank" rel="noopener" aria-label="${esc(m.cap)} 크게 보기"><img src="${m.src}" alt="${esc(m.cap)}" loading="lazy"></a><figcaption>${esc(m.cap)}</figcaption></figure>`).join('')}</div><p class="ak-media-caption">${esc(w.galleryCaption)}</p>`;
   }
+  if(w.customPoster) return `<div class="ak-sm ak-sm--wide">
+    <button type="button" class="film-cover" data-youtube="${esc(w.youtube)}" data-title="${esc(w.title)}" aria-label="${esc(w.title)} 재생">
+      <img src="${esc(w.poster)}" alt="" width="1280" height="720">
+      <span aria-hidden="true">재생</span>
+    </button>
+  </div>`;
   if(w.youtube) return `<div class="ak-sm ak-sm--wide"><iframe src="https://www.youtube-nocookie.com/embed/${w.youtube}?rel=0" title="${esc(w.title)}" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
   if (w.layout === 'lead' || w.layout === 'wide') {
     return `<div class="ak-sm ak-sm--wide"><video src="${w.video}" poster="${w.poster}" controls loop playsinline></video></div>`;
@@ -986,11 +1034,28 @@ function selectCaseTab(key, focus = false) {
   panel.querySelectorAll('[role="tabpanel"]').forEach(p => p.hidden = p.id !== `case-${key}`);
   panel.querySelectorAll('video').forEach(v => v.pause());
   const embed=panel.querySelector('iframe');
-  if(embed && key!=='result' && !embed.dataset.original){embed.dataset.original=embed.src;embed.src='about:blank'}
+  const cover=panel.querySelector('.film-cover');
+  if(cover && key!=='result'){
+    embed?.remove();
+    cover.hidden=false;
+  } else if(embed && key!=='result' && !embed.dataset.original){embed.dataset.original=embed.src;embed.src='about:blank'}
   else if(embed?.dataset.original && key==='result'){embed.src=embed.dataset.original;delete embed.dataset.original}
   panel.querySelector('.case-content').scrollTop = 0;
 }
 panel.addEventListener('click', e => {
+  const cover=e.target.closest('.film-cover');
+  if(cover){
+    const player=document.createElement('iframe');
+    player.title=cover.dataset.title;
+    player.allow='autoplay; fullscreen; picture-in-picture';
+    player.allowFullscreen=true;
+    player.referrerPolicy='strict-origin-when-cross-origin';
+    player.src='https://www.youtube-nocookie.com/embed/'+cover.dataset.youtube+'?rel=0&autoplay=1';
+    cover.hidden=true;
+    cover.after(player);
+    player.focus({preventScroll:true});
+    return;
+  }
   if(e.target.closest('[data-to-process]'))return selectCaseTab('process',true);
   const jump=e.target.closest('[data-seek]');
   if(jump){const clip=panel.querySelector('#case-result video');clip.currentTime=Number(jump.dataset.seek);clip.play().catch(()=>{});return;}

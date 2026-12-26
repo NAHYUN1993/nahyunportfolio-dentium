@@ -294,8 +294,8 @@ const projects = [
     id: 6,
     type: 'video',
     category: 'cinematic',
-    categoryLabel: '단편 영화',
-    title: '개물림사고주의 · 6초 미리보기',
+    categoryLabel: '단편 영화 · 6초 미리보기',
+    title: '개물림사고주의',
     desc: "인간의 탐욕(순혈주의 펫샵)이 부른 좀비 바이러스 사태 속에서, 순수함을 간직한 아이들과 실험체 강아지들이 연대하여 재난을 극복해 나가는 SF 스릴러",
     thumbnail: 'https://nahyun1993.github.io/portfolio3/images/Thumbnails/단편영화_개물림사고주의.png',
     badge: 'team',
@@ -355,7 +355,7 @@ const projects = [
     categoryLabel: '오리지널 영상 - 실사',
     title: '비료 회사 직원의 농사 도전기',
     desc: "외부 섭외의 한계를 보완하기 위해 제작자가 직접 농사에 참여하는 오리지널 리얼리티 포맷 기획\n단일 영상 최고 조회수 40만 회 달성 및 전사 '도전왕' 1위를 수상한 채널 턴어라운드 프로젝트",
-    thumbnail: 'https://nahyun1993.github.io/portfolio3/images/Thumbnails/농사짓기프로젝트_썸네일.png',
+    thumbnail: 'images/field/farm-01-18.jpg',
     badge: 'company',
     badgeLabel: '사내 도전왕 1위',
     tools: ['iPhone 13', 'Premiere Pro'],
@@ -546,7 +546,7 @@ const projects = [
     type: 'video',
     category: 'commercial',
     categoryLabel: '커머셜 AI 영상',
-    title: '그로잉버블 · 마스코트 광고',
+    title: '그로잉버블',
     desc: "타사 제품 42개 분량과 자사 제품 한 알의 차이를 극단적인 수량 대비로 보여주는 광고",
     videoSrc: 'https://nahyun1993.github.io/nahyunportfolio/videos/growing-bubble.mp4',
     poster: 'https://nahyun1993.github.io/nahyunportfolio/images/posters/growing-bubble.jpg',
@@ -895,7 +895,7 @@ const allProjects = () => projects.concat(dashboardProjects);
 function findProject(id) {
   if (String(id) === '900') return {
     id: 900, title: 'LEE NAHYUN · SHOWREEL', categoryLabel: '영상 쇼릴',
-    orientation: 'horizontal', videoSrc: 'videos/field/reel.mp4?v=3', poster: 'images/field/reel.jpg?v=3'
+    orientation: 'horizontal', videoSrc: 'videos/field/reel.mp4?v=4', poster: 'images/field/reel.jpg?v=3'
   };
   return allProjects().find(p => String(p.id) === String(id));
 }

@@ -34,3 +34,11 @@
 
 .blue-portfolio .project-copy .project-category {word-break:keep-all}
 .blue-portfolio .case-content .growing-study {max-width:min(100%,680px,66svh)}
+
+.film-cover {position:relative;width:100%;height:100%;padding:0;cursor:pointer;display:block}
+.film-cover[hidden] {display:none}
+.film-cover img {display:block;width:100%;height:100%;object-fit:contain}
+.film-cover span {position:absolute;bottom:6%;left:4%;background:#001e32ed;color:#fff;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600;line-height:1;padding:11px 18px;border-radius:40px}
+.film-cover span::before {content:'';border-left:10px solid currentColor;border-block:6px solid transparent}
+.film-cover:is(:hover,:focus-visible) span {background:#eaf6ad;color:#001e32}
+.film-cover:focus-visible {outline:3px solid #eaf6ad;outline-offset:-4px}
