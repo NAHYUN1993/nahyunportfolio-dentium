@@ -895,7 +895,7 @@ const allProjects = () => projects.concat(dashboardProjects);
 function findProject(id) {
   if (String(id) === '900') return {
     id: 900, title: 'LEE NAHYUN · SHOWREEL', categoryLabel: '영상 쇼릴',
-    orientation: 'horizontal', videoSrc: 'videos/field/reel.mp4?v=2', poster: 'images/field/reel.jpg?v=2'
+    orientation: 'horizontal', videoSrc: 'videos/field/reel.mp4?v=3', poster: 'images/field/reel.jpg?v=3'
   };
   return allProjects().find(p => String(p.id) === String(id));
 }

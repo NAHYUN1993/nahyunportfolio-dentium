@@ -3,7 +3,7 @@ window.initPortfolioHero = ({root,project,openShowreel}) => {
   video.className = 'showreel-background';
   video.muted = video.defaultMuted = video.playsInline = video.loop = true;
   video.id = 'hero-video';
-  video.setAttribute('aria-label','인터뷰와 제품 실사, 3D 제품 영상 쇼릴 15초, 무음');
+  video.setAttribute('aria-label','제품 시연과 3D 연출, 문경 사과 농가 인터뷰, 행사 현장, 비료 회사 직원의 농사 도전기 쇼릴 15초, 무음');
   video.poster = project.poster;
   video.preload = 'none';
   video.src = project.videoSrc;
